@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Recharge Card</title>
+<style>
+    body {
+        background: #111;
+        font-family: "Arial Rounded MT", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .card {
+        width: 260px;
+        background: white;
+        padding: 25px;
+        text-align: center;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .text {
+        font-size: 20px;
+        font-weight: 500;
+        color: #333;
+        margin: 10px 0;
+    }
+
+    .battery {
+        width: 120px;
+        height: 45px;
+        border: 3px solid #333;
+        border-radius: 6px;
+        margin: 15px auto;
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .battery::after {
+        content: "";
+        width: 10px;
+        height: 20px;
+        background: #333;
+        position: absolute;
+        right: -13px;
+        border-radius: 3px;
+    }
+
+    .charge {
+        height: 100%;
+        width: 35%;
+        background: red;
+        border-radius: 3px 0 0 3px;
+        transition: width 1.5s ease, background 1s ease;
+    }
+
+    .plug {
+        font-size: 30px;
+        margin-top: 12px;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .plug:hover {
+        transform: scale(1.1);
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="text">you recharge</div>
+
+    <div class="battery">
+        <div class="charge" id="charge"></div>
+    </div>
+
+    <div class="plug" onclick="chargeBattery()">🔌</div>
+
+    <div class="text">clique aqui</div>
+</div>
+
+<script>
+    function chargeBattery() {
+        const bar = document.getElementById("charge");
+        bar.style.width = "100%";       // Enche a bateria
+        bar.style.background = "green"; // Fica verde quando cheia
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você | Um Presente Especial</title>
+    <!-- Inclui o Tailwind CSS para estilização fácil e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+    <style>
+        /* Define a fonte Inter como padrão, e uma fonte cursiva para simular a escrita manual */
+        :root {
+            --font-cursive: 'Nanum Pen Script', cursive;
+            --font-sans: 'Inter', sans-serif;
+            --primary-red: #D2042D; /* Vermelho escuro para o player de música */
+            --bg-paper: #FFFDF7; /* Cor de papel cremoso */
+        }
+        body {
+            font-family: var(--font-sans);
+            background-color: #F8F4F0; /* Fundo que imita uma mesa ou superfície clara */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .handwritten {
+            font-family: var(--font-cursive);
+            font-size: clamp(1.25rem, 3vw, 1.75rem); /* Tamanho de fonte responsivo */
+            line-height: 1.5;
+            color: #3B3B3B; /* Cor de caneta escura */
+            text-align: left;
+        }
+        /* Estilo para simular um risco ou textura sutil no fundo do "papel" */
+        .paper-card {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            background-color: var(--bg-paper);
+        }
+        /* Estilo para o player de música */
+        .music-player {
+            background-color: var(--primary-red);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CONTAINER PRINCIPAL -->
+    <div class="max-w-6xl w-full flex flex-col lg:flex-row gap-8 lg:gap-12 p-4 lg:p-8">
+
+        <!-- CARD DO PLAYER DE MÚSICA (ESQUERDA) - Agora 40% da largura no desktop (lg:w-2/5) -->
+        <div class="music-player paper-card w-full lg:w-2/5 p-6 rounded-xl text-white shadow-xl flex-shrink-0">
+            <!-- Título Principal do Player -->
+            <h1 class="text-3xl font-bold mb-4 tracking-wider font-sans">Unforgettable Long</h1>
+
+            <!-- Grid de Fotos/Imagens -->
+            <div class="grid grid-cols-3 gap-2 mb-6">
+                <!-- Imagens Placeholder - Use suas próprias URLs de fotos aqui -->
+                <img src="img/Imagem do WhatsApp de 2025-12-06 à(s) 21.58.14_63c18cbd.jpg" alt="Foto 1" class="w-full h-auto rounded-lg object-cover aspect-square shadow-md">
+                <img src="img/Imagem do WhatsApp de 2025-12-06 à(s) 21.58.14_baddb23f.jpg" alt="Foto 2" class="w-full h-auto rounded-lg object-cover aspect-square shadow-md">
+                <img src="img/ultm.jpg" alt="Foto 3" class="w-full h-auto rounded-lg object-cover aspect-square shadow-md">
+                <img src="img/yhrr.jpg" alt="Foto 4" class="w-full h-auto rounded-lg object-cover aspect-square shadow-md">
+                <img src="img/Imagem do WhatsApp de 2025-12-06 à(s) 22.30.36_288347fe.jpg" alt="Foto 5" class="w-full h-auto rounded-lg object-cover aspect-square shadow-md">
+                <img src="img/Imagem do WhatsApp de 2025-12-06 à(s) 22.26.54_2d4b7c67.jpg" alt="Foto 6" class="w-full h-auto rounded-lg object-cover aspect-square shadow-md">
+            </div>
+
+            <!-- Informações da Música -->
+            <p class="text-xl font-semibold mb-1 font-sans">RELICÁRIO</p>
+            <p class="text-sm opacity-80 mb-6 font-sans">por NANDO</p>
+
+            <!-- Barra de Progresso Fictícia -->
+            <div class="w-full bg-red-700 h-1.5 rounded-full mb-2">
+                <div class="bg-white h-1.5 rounded-full" style="width: 65%;"></div>
+            </div>
+            <div class="flex justify-between text-xs opacity-70 mb-4 font-sans">
+                <span>2:30</span>
+                <span>-1:20</span>
+            </div>
+
+            <!-- Controles do Player (Ícones SVG simples) -->
+            <div class="flex justify-center items-center space-x-6">
+                <button class="p-2 hover:bg-red-700 rounded-full transition duration-150">
+                    <!-- Skip Back -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+                </button>
+
+                <button id="playButton" class="p-4 bg-white text-red-600 rounded-full shadow-lg hover:scale-105 transition duration-150">
+                    <!-- Play Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </button>
+
+                <button class="p-2 hover:bg-red-700 rounded-full transition duration-150">
+                    <!-- Skip Forward -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+                </button>
+            </div>
+            <p id="message" class="text-center mt-4 text-sm font-sans"></p>
+        </div>
+
+        <!-- CARD DA CARTA MANUSCRITA (DIREITA) - Agora 60% da largura no desktop (lg:w-3/5) -->
+        <div class="paper-card w-full lg:w-3/5 p-8 rounded-xl shadow-xl flex flex-col justify-center">
+            <!-- Texto da Carta com a Fonte Cursiva -->
+            <div class="handwritten space-y-6">
+              
+                <p>
+                    Meu amor, no dia de hoje, enquanto celebro contigo mais um ano da tua vida, não consigo deixar de lembrar de nossa trajetória. Lembras-te?
+                </p>
+                <p>
+                    Fico tão feliz sempre que penso em ti, na forma como o teu sorriso me faz sentir. Não consigo esquecer nada sobre aquele momento, e faz com que tudo seja tão vívido e real. Sempre que oiço esta canção, lembro-me da excitação, da calma e daquela pequena palpitação no meu peito que nunca desapareceu.
+                </p>
+                <p>
+                    Mesmo agora, ainda parece tímido, mas é a melhor maneira de te dizer que essa memória me mostra o quão especial tu és para mim.
+                </p>
+            </div>
+            <!-- Assinatura/Fechamento (Opcional) -->
+            <p class="handwritten text-right mt-8 text-xl text-gray-700">- Com todo o meu amor, Micaela </p>
+        </div>
+
+    </div>
+
+    <script>
+        // JS para adicionar uma interação simples ao botão Play
+        const playButton = document.getElementById('playButton');
+        const message = document.getElementById('message');
+
+        playButton.addEventListener('click', () => {
+            // Adiciona um pequeno feedback visual
+            message.textContent = "A música 'Electric Love' está a tocar no nosso momento especial...";
+            
+            // Remove a mensagem após 3 segundos
+            setTimeout(() => {
+                message.textContent = "";
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

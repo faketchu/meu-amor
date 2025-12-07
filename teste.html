@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="cabeca">
+      <p>Aceite o presente</p>
+    <div class="imag_center">
+      <img src="img/baixados (1).jpg" alt="gatinhos">
+    </div>
+    <div class="lado_btn">
+     <div class="btn_click">
+    <a href="sim.html">  <button  class="btn_personalizado">Sim</button></a>
+    </div> 
+    <div class="btn_click">
+    <a href="btnn.html">  <button  class="btn_personalizado">Não</button></a>
+    </div> 
+    </div>
+  </div>
+
+</body>
+  <style>
+    .lado_btn{
+      display: flex;
+      gap: 23px;
+    }
+   .cabeca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .imag_center img {
+    width: 280px;
+    
+  }
+
+  /* botão correto */
+  .btn_personalizado {
+    background-color: #ff6b6b; /* cor de fundo */
+    color: rgb(0, 0, 0);              /* texto branco */
+    border: none;              /* remove borda padrão */
+    padding: 10px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+     text-decoration: none;
+    font-weight: bold;
+    transition: 0.5s;
+    text-transform: uppercase;
+  }
+
+  .btn_personalizado:hover {
+    background-color: #ff4040;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  /* limpa qualquer cor aplicada na div do botão */
+  .btn_click {
+    background: none;
+  }
+  </style>
+</html>

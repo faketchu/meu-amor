@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário Dezembro 2025</title>
+</head>
+<body>
+    <style>
+        /* CSS do seu Calendário */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .calendar-container {
+            background: #fff;
+            width: 90%;
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #e44747;
+            font-size: 7vw;
+            max-font-size: 36px;
+            margin-top: 0;
+        }
+
+        p {
+            color: #555;
+            font-size: 4vw;
+            max-font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            margin-bottom: 12px;
+            color: #e44747;
+            font-weight: bold;
+            font-size: 4vw;
+            max-font-size: 18px;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            background: #e44747;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .day, .empty {
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 1 / 1; /* Mantém quadrado sempre */
+            font-size: 4vw;
+            max-font-size: 20px;
+            color: #333;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .empty {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .day:hover {
+            transform: scale(1.08);
+        }
+
+        .special {
+            background: #d33;
+            color: white;
+            font-weight: bold;
+            border: 3px solid #74b4ff;
+            border-radius: 12px;
+        }
+
+        /* ------------------------------------- */
+        /* CSS da Notificação Customizada (NOVO) */
+        /* ------------------------------------- */
+        .custom-notification {
+            position: fixed; /* Fixa na tela */
+            top: 20px;
+            right: 20px;
+            background-color: #333; /* Fundo escuro padrão */
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            font-size: 16px;
+            font-family: sans-serif;
+            z-index: 1000; /* Garante que fique acima de outros elementos */
+
+            /* Configuração inicial para a animação */
+            opacity: 0;
+            transform: translateY(-50px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        /* Estado visível da notificação */
+        .custom-notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilo especial para a mensagem de aniversário */
+        .birthday-message {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b); /* Cores mais festivas */
+            font-weight: bold;
+            font-size: 18px;
+            border: 3px solid gold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 📱 RESPONSIVIDADE PARA TELAS MENORES */
+        @media (max-width: 480px) {
+            .calendar {
+                gap: 6px;
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+
+            .weekdays {
+                font-size: 14px;
+            }
+
+            .day, .empty {
+                font-size: 16px;
+            }
+            .custom-notification {
+                top: 10px;
+                right: 10px;
+                font-size: 14px;
+                padding: 10px 15px;
+            }
+        }
+
+        /* 📟 TELAS MUITO PEQUENAS (ex: celulares antigos) */
+        @media (max-width: 360px) {
+            .calendar {
+                gap: 4px;
+            }
+
+            .day, .empty {
+                font-size: 14px;
+            }
+        }
+
+
+    </style>
+
+<div class="calendar-container">
+    <h1>DEZEMBRO 2025</h1>
+    <p>Em homenagem ao dia especial do mês.</p>
+
+    <div class="weekdays">
+        <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+    </div>
+
+    <div class="calendar">
+        <div class="empty"></div>
+        <div class="day" data-day="1">1</div>
+        <div class="day" data-day="2">2</div>
+        <div class="day" data-day="3">3</div>
+        <div class="day" data-day="4">4</div>
+        <div class="day" data-day="5">5</div>
+        <div class="day special" data-day="6">6</div>
+
+        <div class="day" data-day="7">7</div>
+        <div class="day" data-day="8">8</div>
+        <div class="day" data-day="9">9</div>
+        <div class="day" data-day="10">10</div>
+        <div class="day" data-day="11">11</div>
+        <div class="day" data-day="12">12</div>
+        <div class="day" data-day="13">13</div>
+
+        <div class="day" data-day="14">14</div>
+        <div class="day" data-day="15">15</div>
+        <div class="day" data-day="16">16</div>
+        <div class="day" data-day="17">17</div>
+        <div class="day" data-day="18">18</div>
+        <div class="day" data-day="19">19</div>
+        <div class="day" data-day="20">20</div>
+
+        <div class="day" data-day="21">21</div>
+        <div class="day" data-day="22">22</div>
+        <div class="day" data-day="23">23</div>
+        <div class="day" data-day="24">24</div>
+        <div class="day" data-day="25">25</div>
+        <div class="day" data-day="26">26</div>
+        <div class="day" data-day="27">27</div>
+
+        <div class="day" data-day="28">28</div>
+        <div class="day" data-day="29">29</div>
+        <div class="day" data-day="30">30</div>
+        <div class="day" data-day="31">31</div>
+    </div>
+</div>
+<script>
+// Função para exibir uma mensagem customizada (substituindo o alert)
+function showCustomMessage(message, isBirthday = false) {
+    // 1. Cria o elemento da mensagem
+    const messageBox = document.createElement('div');
+    messageBox.textContent = message;
+    messageBox.className = 'custom-notification'; // Classe para estilização CSS
+
+    // Adiciona uma classe extra se for o aniversário
+    if (isBirthday) {
+        messageBox.classList.add('birthday-message');
+    }
+
+    // 2. Adiciona a mensagem ao corpo do documento
+    document.body.appendChild(messageBox);
+
+    // 3. Torna a mensagem visível (pode ser usado para animação)
+    setTimeout(() => {
+        messageBox.classList.add('show');
+    }, 10); // Pequeno delay para garantir que a transição CSS funcione
+
+    // 4. Remove a mensagem após alguns segundos (ex: 3 segundos)
+    setTimeout(() => {
+        messageBox.classList.remove('show');
+        // Espera a transição terminar antes de remover do DOM
+        messageBox.addEventListener('transitionend', () => {
+            messageBox.remove();
+        }, { once: true });
+    }, 3000);
+}
+
+document.querySelectorAll(".day").forEach(day => {
+    day.addEventListener("click", () => {
+        // Agora, o data-day deve existir em todos os elementos clicáveis
+        const number = day.getAttribute("data-day");
+
+        // Evita que cliques em áreas vazias (se tivessem a classe .day por engano) causem erros
+        if (!number) return; 
+
+        if (number === "6") {
+            // Usa a função customizada para o aniversário
+            showCustomMessage("🎉 Feliz aniversário! TE AMO TE AMO TE AMO TE AMO TE AMO! ❤️", true);
+        } else {
+            // Usa a função customizada para os outros dias
+            showCustomMessage("Você clicou no dia " + number + ".");
+        }
+    });
+});
+
+</script>
+
+</body>
+</html>
